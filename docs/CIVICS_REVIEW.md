@@ -67,3 +67,9 @@ ZIP suggestions cover 33,774 Census 2020 ZCTAs. They are dated geographic approx
 Hosting discovery confirmed no repository homepage, GitHub Pages configuration, deployment records or hosting manifest. The authorized new hosting target is GitHub Pages in `joseprendergast/CivicPrep`, without changing its existing public visibility. Source changes are on `codex/civics-2026-review`; the static deployment branch is `gh-pages`. Live proof will be reported after verification. Earlier statements in this historical report about no publication authorization are superseded by this section.
 
 Final online release QA: 10 domain tests and 17 browser tests passed, alongside TypeScript and production build checks. ZIP tests include 77002 (TX), 07086 (NJ), 02861 (cross-state) and 00000 (not covered). No installer code or service worker is included.
+
+## Territory governor correction — November 29, 2026
+
+Direct territorial government evidence now resolves the two earlier governor gaps: CNMI David M. Apatang and USVI Albert Bryan Jr. Names, official lookup URLs and verification dates are recorded in `territory-governor-overrides.json`, applied by the reproducible importer, and reflected in the location manifest. The CNMI licensing board names Apatang in its December 2, 2026 meeting notice. The USVI governor biography identifies Bryan. Neither page displays a publication date, so the record distinguishes retrieval date from dated events.
+
+Refresh after the USVI January 4, 2027 inauguration (official November 6 holiday-leave announcement for 2026–2027) and CNMI January 11, 2027 transition (Commonwealth Election Commission 2026 candidates' pamphlet, PDF page 7). These are refresh checkpoints; no successor is guessed. County coverage gaps remain unchanged. Both territories are tested through the location selector and governor-answer reveal for each USCIS bank.

@@ -69,8 +69,11 @@ def make(row):
  raw=path.read_text() if path.exists() else ''
  m=re.search(r'field--name-field-governor\s[^>]*>\s*<a href="([^"]+)"[^>]*>(.*?)</a>',raw,re.S)
  governor=html.unescape(re.sub('<[^>]+>','',m[2])).removeprefix('Contact ').removeprefix('Governor ').strip() if m else None
- if code in ['DC','MP']:governor=None # USA.gov MP conflicts with the current NGA roster; do not guess.
- return {'code':code,'name':name,'capital':capital or None,'capitalSource':map_url,'governor':governor,'governorSource':url if raw else 'https://www.usa.gov/states-and-territories','governorWebsite':html.unescape(m[1]) if m else None,'senators':[{'name':(m.findtext('first_name')+' '+m.findtext('last_name')).strip(),'url':m.findtext('website')} for m in senators.findall('member') if m.findtext('state')==code], 'counties':sorted(counties.get(code,[])),'kind':'state' if code not in ['DC','AS','GU','MP','PR','VI'] else 'district' if code=='DC' else 'territory'}
+ if code=='DC':governor=None
+ # Reviewed official-territory evidence supersedes stale/missing USA.gov entries.
+ override=json.loads((root/'docs/territory-governor-overrides.json').read_text()).get(code)
+ if override: governor=override['governor'];url=override['governorSource'];raw=raw or 'verified territory override'
+ return {'code':code,'name':name,'capital':capital or None,'capitalSource':map_url,'governor':governor,'governorSource':url if raw else 'https://www.usa.gov/states-and-territories','governorWebsite':override['governorWebsite'] if override else html.unescape(m[1]) if m else None,'senators':[{'name':(m.findtext('first_name')+' '+m.findtext('last_name')).strip(),'url':m.findtext('website')} for m in senators.findall('member') if m.findtext('state')==code], 'counties':sorted(counties.get(code,[])),'kind':'state' if code not in ['DC','AS','GU','MP','PR','VI'] else 'district' if code=='DC' else 'territory'}
 with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool: result=list(pool.map(make,rows.splitlines()))
 assert len(result)==56
 assert sum(len(r['senators']) for r in result)==100
@@ -81,9 +84,10 @@ assert all(r['counties'] for r in result if r['kind']=='state')
 out=root/'docs/sources/locations';out.mkdir(exist_ok=True)
 (out/'capital-map.png').write_bytes((cache/'capitals.png').read_bytes())
 (out/'counties.zip').write_bytes((cache/'counties.zip').read_bytes())
-manifest={'checked':'2026-11-29','capitalSource':map_url,'senatorsSource':'https://www.senate.gov/general/contact_information/senators_cfm.xml','countySource':'https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2025_Gazetteer/2025_Gaz_counties_national.zip','jurisdictions':len(result),'senators':100,'counties':sum(len(r['counties']) for r in result),'missingGovernors':[r['code'] for r in result if r['kind']!='district' and not r['governor']],'countyGaps':[r['code'] for r in result if not r['counties']],'governmentDirectoryEvidence':[]}
+manifest={'checked':'2026-11-29','capitalSource':map_url,'senatorsSource':'https://www.senate.gov/general/contact_information/senators_cfm.xml','countySource':'https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2025_Gazetteer/2025_Gaz_counties_national.zip','jurisdictions':len(result),'senators':100,'counties':sum(len(r['counties']) for r in result),'missingGovernors':[r['code'] for r in result if r['kind']!='district' and not r['governor']],'verifiedGovernorOverrides':json.loads((root/'docs/territory-governor-overrides.json').read_text()),'countyGaps':[r['code'] for r in result if not r['counties']],'governmentDirectoryEvidence':[]}
 for r in result:
  p=cache/(r['code']+'.html');raw=p.read_text() if p.exists() else '';m=re.search(r'<span[^>]*field--name-field-governor\s[^>]*>.*?</span>',raw,re.S)
- manifest['governmentDirectoryEvidence'].append({'code':r['code'],'url':r['governorSource'],'sourceFragment':m[0] if m else None,'sha256':hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else None})
+ override=manifest['verifiedGovernorOverrides'].get(r['code'])
+ manifest['governmentDirectoryEvidence'].append({'code':r['code'],'url':r['governorSource'],'sourceFragment':override['sourceExcerpt'] if override else m[0] if m else None,'sha256':None if override else hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else None})
 (root/'docs/location-manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
 print({k:v for k,v in manifest.items() if k!='governmentDirectoryEvidence'})

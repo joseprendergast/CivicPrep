@@ -22,8 +22,12 @@ test("nationwide coverage and explicit gaps", () => {
   }
   for (const s of locations.filter((s) => s.kind !== "state"))
     expect(s.senators).toEqual([]);
-  expect(locations.find((s) => s.code === "MP")?.governor).toBeNull();
-  expect(locations.find((s) => s.code === "VI")?.governor).toBeNull();
+  expect(locations.find((s) => s.code === "MP")?.governor).toBe(
+    "David M. Apatang",
+  );
+  expect(locations.find((s) => s.code === "VI")?.governor).toBe(
+    "Albert Bryan Jr.",
+  );
 });
 test("state and county preferences customize answers without a district guess or transmission", async ({
   page,
@@ -105,3 +109,59 @@ test("ambiguous and unknown ZIP require explicit state", async ({ page }) => {
   await page.getByLabel("ZIP code (optional)").fill("00000");
   await expect(page.getByText(/ZIP not covered/)).toBeVisible();
 });
+
+for (const [code, name, source] of [
+  ["MP", "David M. Apatang", "https://www.cnmilicensing.gov.mp/"],
+  ["VI", "Albert Bryan Jr.", "https://www.vi.gov/governor-bryan/"],
+])
+  test(`${code} governor is shown with its official source in both question banks`, async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page
+      .getByLabel("State or territory", { exact: true })
+      .selectOption(code);
+    await expect(
+      page.getByText(`Governor: ${name}.`, { exact: false }),
+    ).toBeVisible();
+    for (const [version, number] of [
+      ["2008", 43],
+      ["2025", 61],
+    ]) {
+      await page
+        .getByRole("button", {
+          name:
+            version === "2008" ? /Before October 20/ : /On or after October 20/,
+        })
+        .click();
+      await page.evaluate(
+        ({ version, number }) => {
+          const s = JSON.parse(localStorage.getItem("civicprep.v2")!);
+          s.history = {
+            [`${version}:${number}`]: { attempts: 1, correct: 0, missed: true },
+          };
+          localStorage.setItem("civicprep.v2", JSON.stringify(s));
+        },
+        { version, number },
+      );
+      await page.reload();
+      await page.getByLabel("Practice focus").selectOption("missed");
+      await page
+        .getByRole("button", { name: "Start practice", exact: true })
+        .click();
+      await page
+        .getByRole("button", { name: "Reveal official answers" })
+        .click();
+      await expect(page.getByText(name, { exact: true })).toBeVisible();
+      await expect(
+        page.getByRole("link", {
+          name: "Official location source",
+          exact: true,
+        }),
+      ).toHaveAttribute("href", source);
+      await page
+        .getByRole("button", { name: "Need more practice", exact: true })
+        .click();
+      await page.getByRole("button", { name: "Back to study home" }).click();
+    }
+  });
