@@ -1,8 +1,22 @@
 # CivicPrep
 
-[Use CivicPrep online](https://joseprendergast.github.io/CivicPrep/)
+**[Use CivicPrep in your browser](https://joseprendergast.com/civictest)**
 
 An independent, free **online web app** for the civics portion of the U.S. naturalization interview. Learners use the website directly in a browser. No installation, downloads or source build is needed.
+
+Tap **New test**, choose the period when you filed Form N-400, then tap **Start test**. If a valid test choice is already saved, New test starts immediately. Local answers are optional; you can add your state or ZIP later. Stats and Review show your progress on this browser.
+
+## Feedback and contributions
+
+Found a problem or have a suggestion? [Open a GitHub issue](https://github.com/joseprendergast/CivicPrep/issues/new/choose). Include what happened, what you expected, steps to reproduce, and your device/browser. **Do not post immigration documents, names, street addresses, receipt numbers or unredacted private screenshots.** GitHub requires an account to submit an issue or PR; anyone can use the app without one. This issue tracker is for app feedback, not individual immigration cases.
+
+Code and source-backed data corrections are welcome for review: read [CONTRIBUTING.md](CONTRIBUTING.md), then [compare a branch and open a PR](https://github.com/joseprendergast/CivicPrep/compare). Keep changes focused and include verification results. License selection remains pending.
+
+## Repository status
+
+This is the **one CivicPrep repository**. The deployed application source is on [`codex/civics-2026-review`](https://github.com/joseprendergast/CivicPrep/tree/codex/civics-2026-review) while its draft PR into `main` is reviewed. Until that PR is merged, default `main` describes the older application. The [live build metadata](https://joseprendergast.github.io/CivicPrep/build.json) identifies the exact deployed source commit; documentation-only commits may be ahead of that release. The `gh-pages` branch contains the static site build.
+
+`CivicPrep.zip` is a retained historical archive, **not the current app or a required download**. Use the browser link above. Maintainers should review any historical archive separately before treating it as release material.
 
 ## Study the right test
 
@@ -28,10 +42,16 @@ Results are self-assessed practice, not a prediction of passing or legal eligibi
 
 ## Development and verification
 
+Contributors need Node.js 22 and npm. Use the current source branch while the main-branch update is under review:
+
 ```sh
+git clone --branch codex/civics-2026-review https://github.com/joseprendergast/CivicPrep.git
+cd CivicPrep
 npm ci
 npm run dev
 ```
+
+No database, API key or external service account is required for the current local study flow.
 
 Open **http://localhost:3000**. The Express/Vite development entry point binds to loopback. Learners do not need these commands.
 
@@ -46,6 +66,6 @@ Browser checks cover both banks and special tracks, simulation boundaries, chall
 
 ## Hosting and contributions
 
-The existing repository had no configured Pages site, homepage or recorded deployment. Publication uses **GitHub Pages from this same repository**, with static assets on `gh-pages` and source on `codex/civics-2026-review`. Hash routes support direct browser links under `/CivicPrep/`. No domain is registered and civicprep.com is unrelated.
+The branded link redirects to [GitHub Pages](https://joseprendergast.github.io/CivicPrep/). Publication uses **GitHub Pages from this same repository**, with static assets on `gh-pages` and source on `codex/civics-2026-review`. Hash routes support direct browser links under `/CivicPrep/`. civicprep.com is unrelated to this project.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for bug reports, dataset updates, PR checks and release instructions. A software license has not been selected; package metadata is intentionally left without an asserted MIT license. The repository's prior MIT metadata was unsupported by a LICENSE file. Public availability does not itself grant an open-source license.
