@@ -42,6 +42,7 @@ test("state and county preferences customize answers without a district guess or
   });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
+  await page.getByText("Local answers (optional)", { exact: true }).click();
   await page
     .getByLabel("State or territory", { exact: true })
     .selectOption("CA");
@@ -89,6 +90,7 @@ for (const [zip, state] of [
 ])
   test(`ZIP ${zip} suggests ${state}`, async ({ page }) => {
     await page.goto("/");
+    await page.getByText("Local answers (optional)", { exact: true }).click();
     await page.getByLabel("ZIP code (optional)").fill(zip);
     await expect(
       page.getByLabel("State or territory", { exact: true }),
@@ -97,6 +99,7 @@ for (const [zip, state] of [
   });
 test("ambiguous and unknown ZIP require explicit state", async ({ page }) => {
   await page.goto("/");
+  await page.getByText("Local answers (optional)", { exact: true }).click();
   await page.getByLabel("ZIP code (optional)").fill("02861");
   await expect(
     page.getByLabel("State or territory", { exact: true }),
@@ -118,6 +121,7 @@ for (const [code, name, source] of [
     page,
   }) => {
     await page.goto("/");
+    await page.getByText("Local answers (optional)", { exact: true }).click();
     await page
       .getByLabel("State or territory", { exact: true })
       .selectOption(code);

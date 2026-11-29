@@ -5,7 +5,6 @@ import {
   BookOpen,
   Check,
   ChevronRight,
-  Flag,
   Moon,
   Sun,
   Volume2,
@@ -74,6 +73,7 @@ export default function CivicPrep() {
   const [session, setSession] = useState<Session | null>(null);
   const [location, navigate] = useLocation();
   const [focus, setFocus] = useState("all");
+  const [setupPrompt, setSetupPrompt] = useState("");
   const [storageError, setStorageError] = useState(false);
   const [dark, setDark] = useState(() => {
     try {
@@ -144,9 +144,24 @@ export default function CivicPrep() {
     };
   }, []);
 
+  function requestSetup(
+    message = "Choose your filing period, then tap Start test. Local answers are optional.",
+  ) {
+    home();
+    setSetupPrompt(message);
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        const choice = document.getElementById("first-filing-choice");
+        choice?.focus({ preventScroll: true });
+        document
+          .getElementById("version-title")
+          ?.scrollIntoView({ block: "center" });
+      }),
+    );
+  }
   function start(mode: Mode) {
     if (!version) {
-      navigate("/");
+      requestSetup();
       return;
     }
     window.speechSynthesis?.cancel();
@@ -174,6 +189,7 @@ export default function CivicPrep() {
     navigate("/");
   }
   function selectVersion(v: Version | null) {
+    setSetupPrompt("");
     setSaved((s) => ({ ...s, version: v }));
     setFocus("all");
     setSession(null);
@@ -262,11 +278,15 @@ export default function CivicPrep() {
             </span>
           </Link>
           <nav aria-label="Main navigation">
-            <button disabled={!version} onClick={() => start("test")}>
-              New test
-            </button>
+            <button onClick={() => start("test")}>New test</button>
             <button
               onClick={() => {
+                if (!version) {
+                  requestSetup(
+                    "Choose your filing period to view progress for that test.",
+                  );
+                  return;
+                }
                 home();
                 setTimeout(
                   () =>
@@ -278,8 +298,13 @@ export default function CivicPrep() {
               Stats
             </button>
             <button
-              disabled={!version}
               onClick={() => {
+                if (!version) {
+                  requestSetup(
+                    "Choose your filing period to review questions for that test.",
+                  );
+                  return;
+                }
                 home();
                 setFocus("missed");
                 setTimeout(
@@ -402,34 +427,20 @@ export default function CivicPrep() {
           </section>
         ) : !isStudyPath ? (
           <>
-            <section className="welcome">
+            <section className="welcome start-welcome">
               <div>
                 <h1 ref={heading} tabIndex={-1}>
-                  A little practice.
-                  <br />A more confident you.
+                  Practice for your civics test.
                 </h1>
                 <p className="lede">
-                  Prepare for your naturalization civics interview, one question
-                  at a time.
-                </p>
-              </div>
-              <div className="welcome-note">
-                <Flag size={24} />
-                <p>
-                  Free to study.
-                  <br />
-                  Made for the journey to citizenship.
+                  Choose your N-400 filing period to begin.
                 </p>
               </div>
             </section>
-            <LocationPanel />
             <section className="version-panel" aria-labelledby="version-title">
               <div>
-                <h2 id="version-title">First, choose the right test.</h2>
-                <p>
-                  When did you file Form N-400? The year of your interview does
-                  not decide your test.
-                </p>
+                <h2 id="version-title">When did you file Form N-400?</h2>
+                <p>Your filing date determines the question bank.</p>
               </div>
               <div
                 className="version-choices"
@@ -437,6 +448,7 @@ export default function CivicPrep() {
                 aria-label="N-400 filing date"
               >
                 <button
+                  id="first-filing-choice"
                   aria-pressed={version === "2008"}
                   onClick={() => selectVersion("2008")}
                 >
@@ -457,6 +469,20 @@ export default function CivicPrep() {
                   {version === "2025" && <Check size={20} />}
                 </button>
               </div>
+              {setupPrompt && (
+                <p className="setup-prompt" role="status">
+                  {setupPrompt}
+                </p>
+              )}
+              <button
+                className="primary-button start-test-button"
+                onClick={() => start("test")}
+              >
+                Start test
+                {version
+                  ? ` · ${version}${saved.special ? " · 65/20" : ""}`
+                  : ""}
+              </button>
               <details>
                 <summary>
                   Not sure, or eligible for special consideration?
@@ -486,6 +512,13 @@ export default function CivicPrep() {
                 </p>
               </details>
             </section>
+            <details className="optional-location">
+              <summary>Local answers (optional)</summary>
+              <p>
+                Skip this to start the general test. Add your location any time.
+              </p>
+              <LocationPanel />
+            </details>
             {version ? (
               <>
                 <div className="track-line">

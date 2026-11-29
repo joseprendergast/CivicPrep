@@ -781,3 +781,36 @@ nav {
     font-size: 0.82rem;
   }
 }
+
+.start-welcome {
+  margin-bottom: 22px;
+}
+.start-welcome h1 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  margin-bottom: 10px;
+}
+.start-welcome .lede {
+  margin-bottom: 0;
+}
+.start-test-button {
+  width: 100%;
+  margin-bottom: 20px;
+}
+.setup-prompt {
+  padding: 12px;
+  background: var(--blue-soft);
+  border-left: 3px solid var(--blue);
+}
+.optional-location {
+  margin: 0 0 24px;
+}
+.optional-location > p {
+  color: var(--quiet);
+  margin-top: 14px;
+}
+.optional-location .version-panel {
+  margin: 16px 0 0;
+}
+nav button:disabled {
+  opacity: 0.55;
+}
