@@ -1,0 +1,107 @@
+import { test, expect } from "@playwright/test";
+import { readFileSync } from "node:fs";
+const locations = JSON.parse(
+  readFileSync("client/src/data/locations.json", "utf8"),
+) as {
+  kind: string;
+  code: string;
+  senators: unknown[];
+  governor: string | null;
+  capital: string | null;
+  counties: string[];
+}[];
+test("nationwide coverage and explicit gaps", () => {
+  expect(locations.filter((s) => s.kind === "state")).toHaveLength(50);
+  expect(locations).toHaveLength(56);
+  expect(locations.flatMap((s) => s.senators)).toHaveLength(100);
+  for (const s of locations.filter((s) => s.kind === "state")) {
+    expect(s.governor).toBeTruthy();
+    expect(s.capital).toBeTruthy();
+    expect(s.counties.length).toBeGreaterThan(0);
+    expect(s.senators).toHaveLength(2);
+  }
+  for (const s of locations.filter((s) => s.kind !== "state"))
+    expect(s.senators).toEqual([]);
+  expect(locations.find((s) => s.code === "MP")?.governor).toBeNull();
+  expect(locations.find((s) => s.code === "VI")?.governor).toBeNull();
+});
+test("state and county preferences customize answers without a district guess or transmission", async ({
+  page,
+}) => {
+  const external: string[] = [];
+  page.on("request", (r) => {
+    if (
+      !r.url().startsWith("http://127.0.0.1:3000") &&
+      !r.url().startsWith("http://localhost:3000")
+    )
+      external.push(r.url());
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page
+    .getByLabel("State or territory", { exact: true })
+    .selectOption("CA");
+  await page
+    .getByLabel("County or equivalent", { exact: true })
+    .selectOption("Los Angeles County");
+  await page.getByLabel("ZIP code (optional)").fill("90012");
+  await page
+    .getByLabel("County or equivalent", { exact: true })
+    .selectOption("Los Angeles County");
+  await expect(page.getByText(/Governor: Gavin Newsom/)).toBeVisible();
+  await expect(page.getByText(/Capital: Sacramento/)).toBeVisible();
+  await page.getByRole("button", { name: /On or after October 20/ }).click();
+  await page.evaluate(() => {
+    const s = JSON.parse(localStorage.getItem("civicprep.v2")!);
+    s.history = { "2025:23": { attempts: 1, correct: 0, missed: true } };
+    localStorage.setItem("civicprep.v2", JSON.stringify(s));
+  });
+  await page.reload();
+  await expect(
+    page.getByLabel("State or territory", { exact: true }),
+  ).toHaveValue("CA");
+  await page.getByLabel("Practice focus").selectOption("missed");
+  await page
+    .getByRole("button", { name: "Start practice", exact: true })
+    .click();
+  await page.getByRole("button", { name: "Reveal official answers" }).click();
+  await expect(page.getByText(/Alex Padilla/)).toBeVisible();
+  await expect(page.getByText(/Adam B. Schiff/)).toBeVisible();
+  expect(external).toEqual([]);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  await page.screenshot({
+    path: ".review/location-answer.png",
+    fullPage: true,
+  });
+});
+
+for (const [zip, state] of [
+  ["77002", "TX"],
+  ["07086", "NJ"],
+])
+  test(`ZIP ${zip} suggests ${state}`, async ({ page }) => {
+    await page.goto("/");
+    await page.getByLabel("ZIP code (optional)").fill(zip);
+    await expect(
+      page.getByLabel("State or territory", { exact: true }),
+    ).toHaveValue(state);
+    await expect(page.getByText(/State suggested from a 2020/)).toBeVisible();
+  });
+test("ambiguous and unknown ZIP require explicit state", async ({ page }) => {
+  await page.goto("/");
+  await page.getByLabel("ZIP code (optional)").fill("02861");
+  await expect(
+    page.getByLabel("State or territory", { exact: true }),
+  ).toHaveValue("");
+  await expect(page.getByText(/crosses state lines/)).toBeVisible();
+  await page
+    .getByLabel("State or territory", { exact: true })
+    .selectOption("RI");
+  await expect(page.getByText(/Capital: Providence/)).toBeVisible();
+  await page.getByLabel("ZIP code (optional)").fill("00000");
+  await expect(page.getByText(/ZIP not covered/)).toBeVisible();
+});

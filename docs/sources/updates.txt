@@ -1,0 +1,295 @@
+form.antibot * :not(.antibot-message) { display: none !important; }
+Check for Test Updates | USCIS
+{"path":{"baseUrl":"\/","pathPrefix":"","currentPath":"node\/70983","currentPathIsAdmin":false,"isFront":false,"currentLanguage":"en"},"pluralDelimiter":"\u0003","suppressDeprecationErrors":true,"ajaxPageState":{"libraries":"eJx9Utty4zAI_SHHms72fxgsYVmJLFyB02S_fvGl3aTx7ouGy0Fw4GAYU4GeKHToLw6fXOgy-0uD_8V4kR8IoJtSCRTcS6RBEVJI5UxeuTorbiNzzARCWP0AovdMR7AhBYKO-QI8a06FgCdNXCC8vUGleFSTqe8VCl4pQ6blfT-CTSP0zFpYSUBpnI5AHzNmrckLTDzNE4SEmQ-7Vs2g2BmngTCkcgia5TMI_ILbMeOztOg917AwXL6hah2voAzDO_TpdlDgk6bfVGRIE0QErbgc7wXWc_UEVNYJK1n6ADRVuib6hJFEMNrisR6grEWRjLoNmSeqjcdsl0YjuRutDjRS4y8UkpXBNy33bbV95bII5C8qmVqKrvpzD3bjs01xdx0Kfdn7iGJ-MpwsOrliTmGb6_wxU707f203q029lXIlF-o8YW7VxImV8GS7sP1tucJ1tD_MDYPAeiwXM3eYG4Ob_C5f5bvb7DJWjC7a89Nv8Yy35-DYyF1Mbhsb7WzZEUcqs1tX1j5Emll8Egg2YSz7IKdFOIu6nnJC2c5z8jxOXGwdlu0pRL7C3hsL5ruajt0_M60Ppdk4byR3Z303Gx4upRTruusNAK93_QMvMbvk","theme":"uscis_design","theme_token":null},"ajaxTrustedUrl":{"form_action_p_pvdeGsVG5zNF_XLGPTvYSKCf43t8qZYSwcfZl2uzM":true},"gtag":{"tagId":"","consentMode":false,"otherIds":[],"events":[],"additionalConfigInfo":[]},"gtm":{"tagId":null,"settings":{"data_layer":"dataLayer","include_environment":false},"tagIds":["GTM-WK8MXNN"]},"clientside_validation_jquery":{"validate_all_ajax_forms":2,"force_validate_on_blur":false,"force_html5_validation":false,"messages":{"required":"This field is required.","remote":"Please fix this field.","email":"Please enter a valid email address.","url":"Please enter a valid URL.","date":"Please enter a valid date.","dateISO":"Please enter a valid date (ISO).","number":"Please enter a valid number.","digits":"Please enter only digits.","equalTo":"Please enter the same value again.","maxlength":"Please enter no more than {0} characters.","minlength":"Please enter at least {0} characters.","rangelength":"Please enter a value between {0} and {1} characters long.","range":"Please enter a value between {0} and {1}.","max":"Please enter a value less than or equal to {0}.","min":"Please enter a value greater than or equal to {0}.","step":"Please enter a multiple of {0}."}},"data":{"extlink":{"extTarget":false,"extTargetAppendNewWindowLabel":"(opens in a new window)","extTargetNoOverride":false,"extNofollow":false,"extTitleNoOverride":false,"extNoreferrer":false,"extFollowNoOverride":false,"extClass":"0","extLabel":"(link is external)","extImgClass":false,"extSubdomains":true,"extExclude":"\\.gov|\\.mil","extInclude":"web\\.archive\\.org","extCssExclude":".footer-social-media__links,.usa-footer__contact-links, .link--card--topic-landing","extCssInclude":"","extCssExplicit":"","extAlert":true,"extAlertText":"You are now leaving an official website of U.S. Citizenship and Immigration Services. Links to non-USCIS sites are provided for the visitor\u2018s convenience and do not represent an endorsement by USCIS of any commercial or private issues, products or services. Note that the privacy policy of the linked site may differ from that of USCIS.","extHideIcons":false,"mailtoClass":"0","telClass":"0","mailtoLabel":"(link sends email)","telLabel":"(link is a phone number)","extUseFontAwesome":false,"extIconPlacement":"after","extPreventOrphan":false,"extFaLinkClasses":"far fa-external-link-alt","extFaMailtoClasses":"fa fa-envelope-o","extAdditionalLinkClasses":"usa-link--external","extAdditionalMailtoClasses":"","extAdditionalTelClasses":"","extFaTelClasses":"fa fa-phone","whitelistedDomains":[],"extExcludeNoreferrer":""}},"ckeditorAccordion":{"accordionStyle":{"collapseAll":0,"keepRowsOpen":0,"animateAccordionOpenAndClose":0,"openTabsWithHash":0,"allowHtmlInTitles":0}},"admin_feedback":{"yes_response":"Unused","no_response":"This page was not helpful because the content:","custom_text_response_on_no":{"value":""},"feedback_prompt_on_yes":true,"feedback_prompt_on_no":true,"feedback_enable_predefined_answers":true,"feedback_prompt":"Great!  Any other feedback? (Optional)","feedback_allow_cancel":{"active":false,"timeout":3},"final_response":"Thank you for your feedback."},"TBMegaMenu":{"TBElementsCounter":{"column":15},"theme":"uscis_design"},"uscis_design":{"apiKey_aao_pm_search":"AIzaSyAaS-gscK7zLCwt7cJNyUn9X1Y-wIpUIHo"},"user":{"uid":0,"permissionsHash":"b4b439b6724a50d76d65a54020131240afeca2dd8742f5677d982da3f5b9e06a"}}
+Skip to main content
+An official website of the United States government
+Here's how you know
+Official websites use .gov
+A
+.gov
+website belongs to an official government organization in the United States.
+Secure .gov websites use HTTPS
+A
+lock
+(
+A locked padlock
+) or
+https://
+means you've safely connected to the .gov website. Share sensitive information only on official, secure websites.
+Español
+Sign In
+Sign In
+Create Account
+Menu
+Sign In
+Create Account
+Topics
+Topics
+Family
+Family of Green Card Holders (Permanent Residents)
+Family of Refugees and Asylees
+Family of U.S. Citizens
+Adoption
+Before You Start
+Immigration through Adoption
+Military
+Citizenship for Military Family Members
+Naturalization Through Military Service
+Humanitarian
+Humanitarian Parole
+Refugees and Asylum
+Temporary Protected Status
+Visit the U.S.
+Change My Nonimmigrant Status
+Extend Your Stay
+Working in the United States
+Permanent Workers
+Temporary (Nonimmigrant) Workers
+E-Verify
+I-9 Central
+Avoid Scams
+Common Scams
+Find Legal Services
+Report Immigration Scams
+Careers at USCIS
+Career Opportunities
+Special Hiring Programs
+Forms
+Forms
+Most Accessed Forms
+I-9, Employment Eligibility Verification
+I-485, Application to Register Permanent Residence or Adjust Status
+I-765, Application for Employment Authorization
+I-90, Application to Replace Permanent Resident Card (Green Card)
+N-400, Application for Naturalization
+Family Based Forms
+I-129F, Petition for Alien Fiancé(e)
+I-130, Petition for Alien Relative
+I-360, Petition for Amerasian, Widow(er), or Special Immigrant
+I-600, Petition to Classify Orphan as an Immediate Relative
+I-751, Petition to Remove Conditions on Residence
+All Forms
+File Online
+Employment Based Forms
+I-129, Petition for a Nonimmigrant Worker
+I-140, Immigrant Petition for Alien Workers
+I-526, Immigrant Petition by Standalone Investor
+I-539, Application to Extend/Change Nonimmigrant Status
+Humanitarian Based Forms
+I-589, Application for Asylum and for Withholding of Removal
+I-730, Refugee/Asylee Relative Petition
+I-821, Application for Temporary Protected Status
+Newsroom
+Newsroom
+All News
+Alerts
+Fact Sheets
+News Releases
+Media Contacts
+Multimedia Gallery
+Social Media Directory
+Speeches, Statements, Testimony
+Citizenship
+Citizenship
+Learners
+Apply for Naturalization
+Learn About Citizenship
+Educators
+Educational Products for Educators
+Resources for Educational Programs
+Organizations
+Outreach Tools
+Naturalization-Related Data and Statistics
+Grants
+Green Card
+Green Card
+Green Card Processes and Procedures
+Adjustment of Status
+After We Grant Your Green Card
+Employment Authorization Document
+Visa Availability and Priority Dates
+Green Card Eligibility Categories
+How to Apply for a Green Card
+Replace Your Green Card
+While Your Green Card Application Is Pending with USCIS
+Laws
+Laws
+Legislation
+Immigration and Nationality Act
+Class Action, Settlement Notices and Agreements
+Unlawful Presence and Inadmissibility
+Policy Manual
+Regulations
+Administrative Appeals
+Tools
+Tools
+Alien Registration Requirement
+Self-Help Tools
+Check Case Processing Times
+Case Status Online
+Change of Address
+E-Request
+Online Account and Technical Support
+Website Resources
+Archive
+A-Z Index
+Website Policies
+Additional Resources
+Explore my Options
+Immigration and Citizenship Data
+USCIS Tools and Resources
+Contact us
+Main navigation
+Check for Test Updates
+Breadcrumb
+Home
+Check for Test Updates
+Check for Test Updates
+Alert Type info
+ALERT:
+USCIS is implementing the 2025 naturalization civics test to align with
+Executive Order 14161
+. Aliens who file Form N-400 to apply for naturalization before Oct. 20, 2025, will take the 2008 naturalization civics test. Aliens who file Form N-400 to apply for naturalization on or after Oct. 20, 2025, will take the 2025 test. The new 2025 test is based on the 2020 naturalization civics test, with some modifications to the administration of the test.
+USCIS published
+Notice of Implementation of 2025 Naturalization Test
+in the Federal Register announcing it would administer the 2025 naturalization civics test to aliens who file their naturalization applications on or after Oct. 20, 2025.
+To ensure sufficient time for the public to become familiar with the revised content and adequately prepare for the 2025 naturalization civics test, only those aliens applying for naturalization who file Form N-400 on or after Oct. 20, 2025, must take the 2025 test. Aliens who filed before that date will take the 2008 naturalization civics test.
+On the civics test, some answers may change because of federal or state elections, certain judicial appointments, or due to statutory changes or updates. You must answer the question with the name of the official serving at the time of your naturalization interview. On this page, you can find the answers that may have changed on the civics test to the 2008 version of the test.
+N-400 Filing Date
+Version of Civics Test
+Before Oct. 20, 2025
+2008 Naturalization Civics Test
+On or After Oct. 20, 2025
+2025 Naturalization Civics Test
+2008 Naturalization Civics Test
+We will administer the 2008 naturalization civics test to aliens applying for naturalization who file a Form N-400 naturalization application before Oct. 20, 2025.
+2025 Naturalization Civics Test
+We will administer the 2025 naturalization civics test to aliens applying for naturalization who file Form N-400 on or after Oct. 20, 2025.
+On the civics test, some answers may change because of federal or state elections, certain judicial appointments, or due to statutory changes or updates. You must answer the question with the name of the official serving at the time of your naturalization interview. On this page, you can find the answers that may have changed on the civics test to the 2008 version of the test 2008 naturalization civics test and the 2025 naturalization civics test.
+If you are 65 years old or older and have been a lawful permanent resident of the United States for 20 or more years, USCIS will continue to administer a test with 10 questions from a specially selected bank of 20 test questions from either the 2008 or 2025 test, based on when you file Form N-400. You may also take the naturalization test in the language of your choice. For more information, see the
+exceptions and accommodations
+webpage or the
+USCIS Policy Manual on Citizenship and Naturalization
+.
+Sign up
+to receive Citizenship Resource Center email updates.
+Civics Test (2008 Version) Updates
+20. Who is one of your state's U.S. Senators now?*
+Answers will vary. [District of Columbia residents and residents of U.S. territories should answer that D.C. (or the territory where the applicant lives) has no U.S. Senators.] Visit
+senate.gov
+to find your state’s U.S. Senators.
+23. Name your U.S. Representative.
+Answers will vary. [Residents of territories with nonvoting Delegates or Resident Commissioners may provide the name of that Delegate or Commissioner. Also acceptable is any statement that the territory has no (voting) Representatives in Congress.] Visit
+house.gov
+to find your U.S. Representative.
+28. What is the name of the President of the United States now?*
+Donald J. Trump
+Donald Trump
+Trump
+29. What is the name of the Vice President of the United States now?
+JD Vance
+Vance
+39. How many justices are on the Supreme Court?
+nine (9)
+40. Who is the Chief Justice of the United States now?
+John Roberts
+John G. Roberts, Jr.
+43. Who is the Governor of your state now?
+Answers will vary. [District of Columbia residents should answer that D.C. does not have a Governor.] Visit
+usa.gov/states-and-territories
+to find the Governor of your state.
+46. What is the political party of the President now?
+Republican (Party)
+47. What is the name of the Speaker of the House of Representatives now?
+Mike Johnson
+Johnson
+James Michael Johnson (birth name)
+Civics Test (2025 Naturalization Civics Test) Updates
+23. Who is one of your state's U.S. Senators now?*
+Answers will vary. [District of Columbia residents and residents of U.S. territories should answer that D.C. (or the territory where the applicant lives) has no U.S. Senators.] Visit
+senate.gov
+to find your state’s U.S. Senators.
+29. Name your U.S. Representative.
+Answers will vary. [Residents of territories with nonvoting Delegates or Resident Commissioners may provide the name of that Delegate or Commissioner. Also acceptable is any statement that the territory has no (voting) Representatives in Congress.] Visit
+house.gov
+to find your U.S. Representative.
+30. What is the name of the Speaker of the House of Representatives now?
+Mike Johnson
+Johnson
+James Michael Johnson (birth name)
+38. What is the name of the President of the United States now?
+*
+Donald J. Trump
+Donald Trump
+Trump
+39. What is the name of the Vice President of the United States now?
+JD Vance
+Vance
+57. Who is the Chief Justice of the United States now
+?
+John Roberts
+John G. Roberts, Jr.
+Roberts
+61. Who is the Governor of your state now?
+Answers will vary. [District of Columbia residents should answer that D.C. does not have a Governor.] Visit
+usa.gov/states-and-territories
+to find the Governor of your state.
+Last Reviewed/Updated:
+09/18/2025
+Was this page helpful?
+Yes
+No
+This page was not helpful because the content:
+Select a reason
+has too little information
+has too much information
+is confusing
+is out of date
+other
+How can the content be improved?
+0
+/ 2000
+To protect your privacy, please do not include any personal information in your feedback. Review our
+Privacy Policy
+.
+Return to top
+Topics
+Forms
+Newsroom
+Citizenship
+Green Card
+Laws
+Tools
+Contact USCIS
+Agency description
+USCIS.gov
+An official website of the
+U.S. Department of Homeland Security
+Important links
+About USCIS
+Accessibility
+Budget and Performance
+DHS Components
+Freedom of Information Act
+No FEAR Act Data
+Privacy and Legal Disclaimers
+Site Map
+Office of the Inspector General
+The White House
+USA.gov
+Looking for U.S. government information and services?
+Visit USA.gov
+(function(){var g=function(e,h,f,g){
+this.get=function(a){for(var a=a+"=",c=document.cookie.split(";"),b=0,e=c.length;b<e;b++){for(var d=c[b];" "==d.charAt(0);)d=d.substring(1,d.length);if(0==d.indexOf(a))return d.substring(a.length,d.length)}return null};
+this.set=function(a,c){var b="",b=new Date;b.setTime(b.getTime()+6048E5);b="; expires="+b.toGMTString();document.cookie=a+"="+c+b+"; path=/; "};
+this.check=function(){var a=this.get(f);if(a)a=a.split(":");else if(100!=e)"v"==h&&(e=Math.random()>=e/100?0:100),a=[h,e,0],this.set(f,a.join(":"));else return!0;var c=a[1];if(100==c)return!0;switch(a[0]){case "v":return!1;case "r":return c=a[2]%Math.floor(100/c),a[2]++,this.set(f,a.join(":")),!c}return!0};
+this.go=function(){if(this.check()){var a=document.createElement("script");a.type="text/javascript";a.src=g;document.body&&document.body.appendChild(a)}};
+this.start=function(){var t=this;"complete"!==document.readyState?window.addEventListener?window.addEventListener("load",function(){t.go()},!1):window.attachEvent&&window.attachEvent("onload",function(){t.go()}):t.go()};};
+try{(new g(100,"r","QSI_S_ZN_3WrTsyl9WWQdlxb","https://zn3wrtsyl9wwqdlxb-uscisomnichannel.gov1.siteintercept.qualtrics.com/SIE/?Q_ZID=ZN_3WrTsyl9WWQdlxb")).start()}catch(i){}})();
+/*<![CDATA[*/
+  (function() {
+    var sz = document.createElement('script'); sz.type = 'text/javascript'; sz.async = true;
+    sz.src = '//siteimproveanalytics.com/js/siteanalyze_6342107.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(sz, s);
+  })();
+  /*]]>*/

@@ -39,3 +39,8 @@ temp/
 # Server logs
 /tmp/civicprep-server.log
 
+
+# Local source downloads and test output
+.review/
+test-results/
+playwright-report/

@@ -14,18 +14,18 @@ export const api = {
 
   // Create a new test (practice or simulation)
   createTest: async (userToken: string, testType: "practice" | "simulation") => {
-    const res = await apiRequest("POST", "/api/tests", { userToken, testType });
-    return res.json();
+    const res = await apiRequest("/api/tests", { method: "POST", body: { userToken, testType } });
+    return res;
   },
 
   // Submit an answer
   submitAnswer: async (testId: number, userToken: string, questionId: number, selectedOptionId: string) => {
-    const res = await apiRequest("POST", `/api/tests/${testId}/answers`, {
+    const res = await apiRequest(`/api/tests/${testId}/answers`, { method: "POST", body: {
       userToken,
       questionId,
       selectedOptionId,
-    });
-    return res.json();
+    }});
+    return res;
   },
 
   // Get test results
