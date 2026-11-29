@@ -83,6 +83,7 @@ export default function CivicPrep() {
     }
   });
   const heading = useRef<HTMLHeadingElement>(null);
+  const main = useRef<HTMLElement>(null);
   const hasMounted = useRef(false);
   const version = saved.version;
   const questions = version ? bank(version, saved.special) : [];
@@ -239,7 +240,15 @@ export default function CivicPrep() {
   const isStudyPath = ["/practice", "/test", "/challenge"].includes(location);
   return (
     <div className="civic-app">
-      <a className="skip-link" href="#main">
+      <a
+        className="skip-link"
+        href="#main"
+        onClick={(event) => {
+          event.preventDefault();
+          main.current?.focus({ preventScroll: true });
+          main.current?.scrollIntoView({ block: "start" });
+        }}
+      >
         Skip to content
       </a>
       <header className="site-header">
@@ -306,7 +315,7 @@ export default function CivicPrep() {
           </nav>
         </div>
       </header>
-      <main id="main" className="study-shell">
+      <main id="main" ref={main} tabIndex={-1} className="study-shell">
         {storageError && (
           <p className="notice" role="status">
             Your browser cannot save progress. You can keep studying during this
