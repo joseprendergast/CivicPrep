@@ -1,0 +1,390 @@
+{
+  "checked": "2026-11-29",
+  "capitalSource": "https://www.uscis.gov/sites/default/files/document/brochures/USCIS-2025-Civics-Test-Study-Guide.pdf#page=41",
+  "senatorsSource": "https://www.senate.gov/general/contact_information/senators_cfm.xml",
+  "countySource": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2025_Gazetteer/2025_Gaz_counties_national.zip",
+  "jurisdictions": 56,
+  "senators": 100,
+  "counties": 3222,
+  "missingGovernors": [],
+  "countyGaps": [
+    "AS",
+    "GU",
+    "MP",
+    "VI"
+  ],
+  "governmentDirectoryEvidence": [
+    {
+      "code": "AL",
+      "url": "https://www.usa.gov/states/alabama",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://governor.alabama.gov/\">Governor Kay Ivey</a></span>",
+      "sha256": "4fb71c7c287cc3062f11a1372869045197aac1cb99bf9feb650e9951c652f705"
+    },
+    {
+      "code": "AK",
+      "url": "https://www.usa.gov/states/alaska",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://gov.alaska.gov/\">Governor Mike Dunleavy</a></span>",
+      "sha256": "e4b580e051caf53478c9d39138a317ed5deb3764d1e28368ee01b93a88dc8d11"
+    },
+    {
+      "code": "AZ",
+      "url": "https://www.usa.gov/states/arizona",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://azgovernor.gov/governor/meet-governor-katie-hobbs\">Governor Katie Hobbs</a></span>",
+      "sha256": "2a833cfc5b91b213f9a4e55e1b71188c1ff36a5bd149db7e10252252031cc972"
+    },
+    {
+      "code": "AR",
+      "url": "https://www.usa.gov/states/arkansas",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://governor.arkansas.gov/\">Governor Sarah Huckabee Sanders</a></span>",
+      "sha256": "d4d688f3c55d92896bb9d26516778c3cb8c346fb229b55e29c6def5caf253242"
+    },
+    {
+      "code": "CA",
+      "url": "https://www.usa.gov/states/california",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://www.gov.ca.gov/\">Governor Gavin Newsom</a></span>",
+      "sha256": "bac1a7e29af079c1dc4161d6d11a54a2847908fe157cd680954312e39d057f7e"
+    },
+    {
+      "code": "CO",
+      "url": "https://www.usa.gov/states/colorado",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://www.colorado.gov/governor/\">Governor Jared Polis</a></span>",
+      "sha256": "689639c591fe5897d2c4d42ab4d4658e43f71c5e876e5775bf11a1dab905bd27"
+    },
+    {
+      "code": "CT",
+      "url": "https://www.usa.gov/states/connecticut",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://portal.ct.gov/governor\">Governor Ned Lamont</a></span>",
+      "sha256": "1622a5fc86fbaec126683af7c9e389d67f16fddce6575393cb0cd33a8b48e44a"
+    },
+    {
+      "code": "DE",
+      "url": "https://www.usa.gov/states/delaware",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://governor.delaware.gov/\">Governor Matt Meyer</a></span>",
+      "sha256": "9da9a12dc7667368d066d62536bfb0bc2ff2d950fb325c2527914cb105b43bf9"
+    },
+    {
+      "code": "FL",
+      "url": "https://www.usa.gov/states/florida",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://www.flgov.com/\">Governor Ron DeSantis</a></span>",
+      "sha256": "3b32d1ba11bde5329cec24b309fef7f16e6341c86352c7cb9201042003fffd81"
+    },
+    {
+      "code": "GA",
+      "url": "https://www.usa.gov/states/georgia",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://gov.georgia.gov/\">Governor Brian P. Kemp</a></span>",
+      "sha256": "aefda814981711dace2af59c83b9d14a573623e5e74579909814760ba7063a2f"
+    },
+    {
+      "code": "HI",
+      "url": "https://www.usa.gov/states/hawaii",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://governor.hawaii.gov/\">Governor Josh Green</a></span>",
+      "sha256": "0b6435b199e15dd69683a3e9a69a2838a309298dc658822b18c3936f20861418"
+    },
+    {
+      "code": "ID",
+      "url": "https://www.usa.gov/states/idaho",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://gov.idaho.gov/\">Governor Brad Little</a></span>",
+      "sha256": "91329da11b6b706d69545667858ff5fb5c5badb7d9954b74a8339f8c7a25a20a"
+    },
+    {
+      "code": "IL",
+      "url": "https://www.usa.gov/states/illinois",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://gov.illinois.gov/\">Governor JB Pritzker</a></span>",
+      "sha256": "bb299bfa70516a2be663b52b04f485483d4d7a37e1086bfa2b71d8b710cef608"
+    },
+    {
+      "code": "IN",
+      "url": "https://www.usa.gov/states/indiana",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://www.in.gov/gov/\">Governor Mike Braun</a></span>",
+      "sha256": "72492e754807acccbf123ff92e161a4ff6f595d90b042cc9e889e1c77a4f91af"
+    },
+    {
+      "code": "IA",
+      "url": "https://www.usa.gov/states/iowa",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://governor.iowa.gov/\">Governor Kim Reynolds</a></span>",
+      "sha256": "bcd7a9730ccac60f031f51e45551bdd193e8479f4e29d0a57f573cce26473575"
+    },
+    {
+      "code": "KS",
+      "url": "https://www.usa.gov/states/kansas",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://www.governor.ks.gov/\">Governor Laura Kelly</a></span>",
+      "sha256": "4030b52bf4ba4a359266de0b9f3de200245c4709ac3e4f5d3b6e2693edfae205"
+    },
+    {
+      "code": "KY",
+      "url": "https://www.usa.gov/states/kentucky",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://governor.ky.gov/\">Governor Andy Beshear</a></span>",
+      "sha256": "4ad2ac03892bbacaa423bf1a8e653864b708e9a5e61d5427fc9786db78129f77"
+    },
+    {
+      "code": "LA",
+      "url": "https://www.usa.gov/states/louisiana",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://gov.louisiana.gov/\">Governor Jeff Landry</a></span>",
+      "sha256": "ba92714eadb94af3139a29d3b1275cb350f19f4febf2454a26a7d3cf58eac096"
+    },
+    {
+      "code": "ME",
+      "url": "https://www.usa.gov/states/maine",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://www.maine.gov/governor/mills/\">Governor Janet T. Mills</a></span>",
+      "sha256": "c5d4f827739de02f58bb97f82901fef4fbe472ec273a5d4d7e69adf050888a8e"
+    },
+    {
+      "code": "MD",
+      "url": "https://www.usa.gov/states/maryland",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://governor.maryland.gov/leadership/Pages/governor.aspx\">Governor Wes Moore</a></span>",
+      "sha256": "e37e279f0a8f0876118f9b0cb2f858fbda8c8403228b234cc7c79a3e029d0b0e"
+    },
+    {
+      "code": "MA",
+      "url": "https://www.usa.gov/states/massachusetts",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://www.mass.gov/orgs/governor-maura-healey-and-lt-governor-kim-driscoll\">Governor Maura Healey</a></span>",
+      "sha256": "6184085463504a52636f6a2823a0b2c837d1a7193e4844eedef4e13a3926616c"
+    },
+    {
+      "code": "MI",
+      "url": "https://www.usa.gov/states/michigan",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://www.michigan.gov/whitmer\">Governor Gretchen Whitmer</a></span>",
+      "sha256": "03cd6b9316c24e693ba861ad3dd0dd5c87294e725d806f5ff7c453202d9a410c"
+    },
+    {
+      "code": "MN",
+      "url": "https://www.usa.gov/states/minnesota",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://mn.gov/governor/\">Governor Tim Walz</a></span>",
+      "sha256": "e9f323c17957019798e18162d796067f1334cb2ef07699797d72961dffb275c7"
+    },
+    {
+      "code": "MS",
+      "url": "https://www.usa.gov/states/mississippi",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://governorreeves.ms.gov/\">Governor Tate Reeves</a></span>",
+      "sha256": "7641df94e6f4cc98efaf880c45ec9e6f7cd45c11244b62fb4cbe24b1d465c344"
+    },
+    {
+      "code": "MO",
+      "url": "https://www.usa.gov/states/missouri",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://governor.mo.gov/\">Governor Mike Kehoe</a></span>",
+      "sha256": "b162bc68dfe68323d4f1b141001153a184ba1e88b7a40bf6dc8190a466f7e6a6"
+    },
+    {
+      "code": "MT",
+      "url": "https://www.usa.gov/states/montana",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://governor.mt.gov/\">Governor Greg Gianforte</a></span>",
+      "sha256": "748622b74720c2aeed8b3f5cc493d0f84bb21183b6dc58422f0dc882a5c40cc2"
+    },
+    {
+      "code": "NE",
+      "url": "https://www.usa.gov/states/nebraska",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://governor.nebraska.gov/\">Governor Jim Pillen</a></span>",
+      "sha256": "ac75dfb340bf1e494b42f2c68a97ebb47d2aa5479b32d099ed7023b5c3b9ee6a"
+    },
+    {
+      "code": "NV",
+      "url": "https://www.usa.gov/states/nevada",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://gov.nv.gov/\">Governor Joe Lombardo</a></span>",
+      "sha256": "c1d1fa51fffa0d612104d77afe67231fa7e5413ac3d4ca292620b985a59ef2f6"
+    },
+    {
+      "code": "NH",
+      "url": "https://www.usa.gov/states/new-hampshire",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://www.governor.nh.gov/\">Governor Kelly Ayotte </a></span>",
+      "sha256": "25a02103cebf8d92587cc79eb2331c11fc28596be317423fbd4813d8409b5fb8"
+    },
+    {
+      "code": "NJ",
+      "url": "https://www.usa.gov/states/new-jersey",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://www.nj.gov/governor/\">Governor Mikie Sherrill</a></span>",
+      "sha256": "3d74d2e14de85637ff51aac1bafc4f86fd6b67826157fe7098eeabf18b3c0823"
+    },
+    {
+      "code": "NM",
+      "url": "https://www.usa.gov/states/new-mexico",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://www.governor.state.nm.us/\">Governor Michelle Lujan Grisham</a></span>",
+      "sha256": "aea676c672c0ffb4605a738921c8d02bef0579593e64bb1a0602ef53be465fbf"
+    },
+    {
+      "code": "NY",
+      "url": "https://www.usa.gov/states/new-york",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://www.governor.ny.gov/\">Governor Kathy Hochul</a></span>",
+      "sha256": "eec9e92a02c15fb7d7ef245ab6c8b68724d89659d373cfec7b2c2be44e17de19"
+    },
+    {
+      "code": "NC",
+      "url": "https://www.usa.gov/states/north-carolina",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://governor.nc.gov/\">Governor Josh Stein</a></span>",
+      "sha256": "0ff9c43687ee483ad0b3d270dc1a6b44d8f5664d32ba4f65b78b9f78d6706bce"
+    },
+    {
+      "code": "ND",
+      "url": "https://www.usa.gov/states/north-dakota",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://www.governor.nd.gov/\">Governor Kelly Armstrong</a></span>",
+      "sha256": "fcac93439607632df37363473e8c11464e7c96dffd61d9f05a329b8294e90685"
+    },
+    {
+      "code": "OH",
+      "url": "https://www.usa.gov/states/ohio",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://governor.ohio.gov/home\">Governor Mike DeWine</a></span>",
+      "sha256": "d2cdef0fa33903b18efab154f89a601423f0623bde654b8aac6ea14ed6d02dcf"
+    },
+    {
+      "code": "OK",
+      "url": "https://www.usa.gov/states/oklahoma",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://oklahoma.gov/governor.html\">Governor J. Kevin Stitt</a></span>",
+      "sha256": "844afbcd8c92ec196c068de86fe558684afa9e15843547e8b478ebf4da9f0a6e"
+    },
+    {
+      "code": "OR",
+      "url": "https://www.usa.gov/states/oregon",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://www.oregon.gov/gov/Pages/index.aspx\">Governor Tina Kotek</a></span>",
+      "sha256": "ae28e86f9028786df558ca09ee7d4e9c298a4611cab5fc747a117d36d15367ef"
+    },
+    {
+      "code": "PA",
+      "url": "https://www.usa.gov/states/pennsylvania",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://www.pa.gov/en/governor.html\">Governor Josh Shapiro</a></span>",
+      "sha256": "25f3c4ed21903b05f30b63197e8cf32536dc49892ad37fd26845fef44f2feb8f"
+    },
+    {
+      "code": "RI",
+      "url": "https://www.usa.gov/states/rhode-island",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://governor.ri.gov/\">Contact Governor Dan McKee</a></span>",
+      "sha256": "16805f41a7412f13e5be4bbd9725142e2e4faf5ebccfd32d88036f1f7f33e8d6"
+    },
+    {
+      "code": "SC",
+      "url": "https://www.usa.gov/states/south-carolina",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://governor.sc.gov/\">Governor Henry McMaster</a></span>",
+      "sha256": "217916e66d9715cefc60e1b2b34c4b4e81eae178752656432d0ccefaa7c6637f"
+    },
+    {
+      "code": "SD",
+      "url": "https://www.usa.gov/states/south-dakota",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://governor.sd.gov/\">Governor Larry Rhoden</a></span>",
+      "sha256": "09d17a75632144a470120ac2dd69ea4f664fadf9fbdbd35fd3e56354dcd897c7"
+    },
+    {
+      "code": "TN",
+      "url": "https://www.usa.gov/states/tennessee",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://www.tn.gov/governor.html\">Governor Bill Lee</a></span>",
+      "sha256": "dd0a8f251fbb3218ae60558544fc0d6a4aae3a6efbd10403c34a8ea9540be773"
+    },
+    {
+      "code": "TX",
+      "url": "https://www.usa.gov/states/texas",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://gov.texas.gov/\">Governor Greg Abbott</a></span>",
+      "sha256": "8080e31b44e9fe0846ab678f1139aa92fb33111487e3baa6f6e93b32133cd945"
+    },
+    {
+      "code": "UT",
+      "url": "https://www.usa.gov/states/utah",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://governor.utah.gov/\">Governor Spencer J. Cox</a></span>",
+      "sha256": "bdfdab637a84e699a8b474ca9c1e6bd86b6d30afcd01eb46cf8db02a8d2bd534"
+    },
+    {
+      "code": "VT",
+      "url": "https://www.usa.gov/states/vermont",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://governor.vermont.gov/\">Governor Phil Scott</a></span>",
+      "sha256": "7c7a2a1979a850ee6bd5548ebd6e75ef0b66f39023069ce86e65fe9ca872fe95"
+    },
+    {
+      "code": "VA",
+      "url": "https://www.usa.gov/states/virginia",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://www.governor.virginia.gov/\">Governor Abigail Spanberger</a></span>",
+      "sha256": "5cfb700bbb60102d1b37184f0b838ccaa39273a9f94ed5dc9925f7b727fee19f"
+    },
+    {
+      "code": "WA",
+      "url": "https://www.usa.gov/states/washington",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://governor.wa.gov/\">Governor Bob Ferguson</a></span>",
+      "sha256": "7e2739ab46e2d3c38347f9273ce0ec3290a5e2a312c265ffce8dcc32f36493cf"
+    },
+    {
+      "code": "WV",
+      "url": "https://www.usa.gov/states/west-virginia",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://governor.wv.gov/\">Governor Patrick Morrisey</a></span>",
+      "sha256": "dc4be4483001e4068777f1e45921f9165cfabfaeb63602ac5f1f066e048c2177"
+    },
+    {
+      "code": "WI",
+      "url": "https://www.usa.gov/states/wisconsin",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://evers.wi.gov/pages/home.aspx\">Governor Tony Evers</a></span>",
+      "sha256": "76605f23b2d354b179bd4569e8a3bdb03e99775f37d616a9f648219c9f8f1cff"
+    },
+    {
+      "code": "WY",
+      "url": "https://www.usa.gov/states/wyoming",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://governor.wyo.gov/\">Governor Mark Gordon</a></span>",
+      "sha256": "462098ee44b695834f343b02646f734c03aa92e2529d28c1caa95b79af6e138d"
+    },
+    {
+      "code": "DC",
+      "url": "https://www.usa.gov/states/district-of-columbia",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://mayor.dc.gov/\">Mayor Muriel Bowser</a></span>",
+      "sha256": "25bb52c55656f6d1a049ed54415fe1adeab352470e01a3fcc591c39a79c73728"
+    },
+    {
+      "code": "AS",
+      "url": "https://www.usa.gov/states/american-samoa",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://www.americansamoa.gov/governorpula\">Governor Pula’ali’i Nikolao Pula </a></span>",
+      "sha256": "8845276d84a12c9d3bb4f4311879903811e3732fea5d68e799889b98f7050385"
+    },
+    {
+      "code": "GU",
+      "url": "https://www.usa.gov/states/guam",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://governor.guam.gov/contact-us/\">Contact Governor Lourdes Aflague Leon Guerrero</a></span>",
+      "sha256": "1774a68a2268a07b73292baabfc4a927df1f4a8b0d026116b134cb1d63d3e4fd"
+    },
+    {
+      "code": "MP",
+      "url": "https://www.cnmilicensing.gov.mp/",
+      "sourceFragment": "Governor David M. Apatang and Lt. Governor Dennis James C. Mendiola",
+      "sha256": null,
+      "supersededDirectoryEvidence": {
+        "url": "https://www.usa.gov/states/northern-mariana-islands",
+        "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://governor.cnmi.gov/\">Governor Arnold Palacios</a></span>",
+        "sha256": "98cb35cee1ea265303c11c03cbf14f0dec5133435f5118708cadc3799154371c"
+      },
+      "verifiedOn": "2026-11-29"
+    },
+    {
+      "code": "PR",
+      "url": "https://www.usa.gov/states/puerto-rico",
+      "sourceFragment": "<span class=\"field field--name-field-governor field--type-link field--label-hidden field__item line-height-2\"><a href=\"https://www.fortaleza.pr.gov/\">Governor Jenniffer González-Colón</a></span>",
+      "sha256": "cc98a7cfd4ddc25f2eb99c25fff2a2a8fcc378c0517c345eb7e3dc0738bddd89"
+    },
+    {
+      "code": "VI",
+      "url": "https://www.vi.gov/governor-bryan/",
+      "sourceFragment": "Governor Albert Bryan Jr.",
+      "sha256": null,
+      "supersededDirectoryEvidence": {
+        "url": "https://www.usa.gov/states-and-territories",
+        "sourceFragment": null,
+        "sha256": null
+      },
+      "verifiedOn": "2026-11-29"
+    }
+  ],
+  "verifiedGovernorOverrides": {
+    "MP": {
+      "governor": "David M. Apatang",
+      "governorSource": "https://www.cnmilicensing.gov.mp/",
+      "governorWebsite": "https://www.cnmilicensing.gov.mp/",
+      "governorVerifiedOn": "2026-11-29",
+      "sourceDateNote": "Government licensing-board notice names the governor for a December 2, 2026 meeting; no page publication date displayed.",
+      "sourceExcerpt": "Governor David M. Apatang and Lt. Governor Dennis James C. Mendiola",
+      "refreshAfter": "2027-01-11",
+      "transitionSource": "https://www.votecnmi.gov.mp/downloads/2026/2026_GE_Candidates_Pamphlet-v2.pdf",
+      "transitionNote": "Commonwealth Election Commission 2026 Candidates' Pamphlet, PDF page 7: January 11, 2027, elected officials take office. Reverify the serving governor at this transition; do not preselect a successor."
+    },
+    "VI": {
+      "governor": "Albert Bryan Jr.",
+      "governorSource": "https://www.vi.gov/governor-bryan/",
+      "governorWebsite": "https://www.vi.gov/governor-bryan/",
+      "governorVerifiedOn": "2026-11-29",
+      "sourceDateNote": "Official government governor biography; no publication date displayed. Transition announcement displays November 6 and describes the 2026–2027 holiday season.",
+      "sourceExcerpt": "Governor Albert Bryan Jr.",
+      "refreshAfter": "2027-01-04",
+      "transitionSource": "https://www.vi.gov/governor-bryan-announces-administrative-leave-schedule-for-christmas-new-years-and-crucian-christmas-festival/",
+      "transitionNote": "Official announcement schedules the gubernatorial inauguration ceremony for January 4, 2027. Reverify the serving governor at inauguration; do not preselect a successor."
+    }
+  }
+}

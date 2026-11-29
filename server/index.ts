@@ -1,5 +1,5 @@
 import express, { type Request, Response, NextFunction } from "express";
-import { registerRoutes } from "./routes";
+import { createServer } from "node:http";
 import { setupVite, serveStatic, log } from "./vite";
 
 const app = express();
@@ -37,14 +37,23 @@ app.use((req, res, next) => {
 });
 
 (async () => {
-  const server = await registerRoutes(app);
+  // The reviewed study flow bundles both USCIS banks and stores progress locally.
+  // Retire the old single-bank API instead of serving its outdated local answers.
+  app.use("/api", (_req, res) =>
+    res
+      .status(410)
+      .json({
+        message:
+          "This version stores study progress in your browser. Use the CivicPrep study home.",
+      }),
+  );
+  const server = createServer(app);
 
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
     const status = err.status || err.statusCode || 500;
     const message = err.message || "Internal Server Error";
 
     res.status(status).json({ message });
-    throw err;
   });
 
   // importantly only setup vite in development and after
@@ -59,11 +68,13 @@ app.use((req, res, next) => {
   // Serve the app on port 3000 (5000 is used by macOS AirPlay Receiver)
   // this serves both the API and the client.
   const port = process.env.PORT || 3000;
-  server.listen({
-    port,
-    host: "0.0.0.0",
-    reusePort: true,
-  }, () => {
-    log(`serving on port ${port}`);
-  });
+  server.listen(
+    {
+      port,
+      host: process.env.HOST || "127.0.0.1",
+    },
+    () => {
+      log(`serving on port ${port}`);
+    },
+  );
 })();

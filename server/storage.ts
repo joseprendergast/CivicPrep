@@ -92,7 +92,7 @@ export class MemStorage implements IStorage {
 
   async createQuestion(question: InsertQuestion): Promise<Question> {
     const id = this.questionIdCounter++;
-    const newQuestion = { ...question, id };
+    const newQuestion: Question = { ...question, id, isLocationSpecific: question.isLocationSpecific ?? false, locationState: question.locationState ?? null, locationCity: question.locationCity ?? null };
     this.questions.set(id, newQuestion);
     return newQuestion;
   }
@@ -112,8 +112,11 @@ export class MemStorage implements IStorage {
   }
 
   async createUserProgress(progress: InsertUserProgress): Promise<UserProgress> {
-    const newProgress = {
+    const newProgress: UserProgress = {
       ...progress,
+      testsTaken: progress.testsTaken ?? 0,
+      questionsAnswered: progress.questionsAnswered ?? 0,
+      correctAnswers: progress.correctAnswers ?? 0,
       id: 1, // In-memory store only needs one per user
       createdAt: new Date(),
       updatedAt: new Date(),
@@ -162,8 +165,9 @@ export class MemStorage implements IStorage {
 
   async createQuestionHistory(history: InsertUserQuestionHistory): Promise<UserQuestionHistory> {
     const id = this.historyIdCounter++;
-    const newHistory = {
+    const newHistory: UserQuestionHistory = {
       ...history,
+      attemptCount: history.attemptCount ?? 1,
       id,
       lastAttemptDate: new Date(),
     };
@@ -217,8 +221,11 @@ export class MemStorage implements IStorage {
 
   async createTestSession(session: InsertTestSession): Promise<TestSession> {
     const id = this.sessionIdCounter++;
-    const newSession = {
+    const newSession: TestSession = {
       ...session,
+      passed: session.passed ?? null,
+      challengeRound: session.challengeRound ?? null,
+      challengeGroupId: session.challengeGroupId ?? null,
       id,
       createdAt: new Date(),
       completedAt: null,

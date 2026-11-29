@@ -159,7 +159,7 @@ export async function getAdaptiveQuestions(
   // If there are multiple tests already taken, ensure variety across tests
   if (userSessions.length > 0 && count >= 10) {
     // Get question IDs from most recent test
-    const lastTestQuestionIds = new Set(userSessions[0]?.questions || []);
+    const lastTestQuestionIds = new Set<number>(Array.isArray(userSessions[0]?.questions) ? userSessions[0].questions as number[] : []);
     
     // If too many questions from last test are in the current selection (more than 3),
     // replace some with other high-scoring questions not recently seen

@@ -1,102 +1,71 @@
 # CivicPrep
 
-CivicPrep is an adaptive study app for the USCIS civics test. It helps people practice all 100 official questions, simulate the real 10-question interview format, and focus on the topics they are most likely to miss.
+**[Use CivicPrep in your browser](https://joseprendergast.com/civictest)**
 
-## Why this project matters
+An independent, free **online web app** for the civics portion of the U.S. naturalization interview. Learners use the website directly in a browser. No installation, downloads or source build is needed.
 
-Preparing for the US citizenship interview can be stressful because the content is simple on paper but difficult to retain under pressure. CivicPrep turns the official question bank into a guided learning loop: practice, test, review weak areas, and build confidence over time.
+Tap **New test**, choose the period when you filed Form N-400, then tap **Start test**. If a valid test choice is already saved, New test starts immediately. Local answers are optional; you can add your state or ZIP later. Stats and Review show your progress on this browser.
 
-This project is part of my public portfolio because it shows product thinking applied to a real user need: clear learning goals, low-friction practice, adaptive review, and progress visibility. It also had a practical outcome: I used the product and study flow to help around 10 people prepare for and pass the test.
+## Feedback and contributions
 
-## Product highlights
+Found a problem or have a suggestion? [Open a GitHub issue](https://github.com/joseprendergast/CivicPrep/issues/new/choose). Include what happened, what you expected, steps to reproduce, and your device/browser. **Do not post immigration documents, names, street addresses, receipt numbers or unredacted private screenshots.** GitHub requires an account to submit an issue or PR; anyone can use the app without one. This issue tracker is for app feedback, not individual immigration cases.
 
-- Complete question bank with all 100 official USCIS civics questions.
-- Realistic test simulation: 10 randomized questions, 6 correct answers required to pass.
-- 100-question challenge mode split into 10 parts for full coverage.
-- Adaptive practice that prioritizes questions the user struggles with most.
-- Localized answers for Weehawken, NJ representatives and officials.
-- Progress tracking for accuracy, pass rate, and challenge completion.
-- Dark mode and responsive UI for frequent short practice sessions.
+Code and source-backed data corrections are welcome for review: read [CONTRIBUTING.md](CONTRIBUTING.md), then [compare a branch and open a PR](https://github.com/joseprendergast/CivicPrep/compare). Keep changes focused and include verification results. License selection remains pending.
 
-## My role
+## Repository status
 
-I defined the product concept, learning flow, feature set, and implementation approach. The goal was to create a simple but complete product experience rather than a static flashcard list.
+This is the **one CivicPrep repository**. The deployed application source is on [`codex/civics-2026-review`](https://github.com/joseprendergast/CivicPrep/tree/codex/civics-2026-review) while its draft PR into `main` is reviewed. Until that PR is merged, default `main` describes the older application. The [live build metadata](https://joseprendergast.github.io/CivicPrep/build.json) identifies the exact deployed source commit; documentation-only commits may be ahead of that release. The `gh-pages` branch contains the static site build.
 
-Key product decisions:
+`CivicPrep.zip` is a retained historical archive, **not the current app or a required download**. Use the browser link above. Maintainers should review any historical archive separately before treating it as release material.
 
-- Match the real interview format so practice feels familiar.
-- Use adaptive review to reduce wasted repetition.
-- Separate quick practice from full challenge mode.
-- Make progress visible without overwhelming the user.
-- Keep the interface calm and focused for high-frequency practice.
+## Study the right test
 
-## Tech stack
+- **N-400 filed before October 20, 2025:** 2008 bank, 100 questions; up to 10 asked, 6 correct to pass, stop after 5 incorrect.
+- **Filed on or after October 20, 2025:** 2025 bank, 128 questions; up to 20 asked, 12 correct to pass, stop after 9 incorrect.
+- **65/20 special consideration:** age 65+ and at least 20 years as a lawful permanent resident at filing; 20 marked questions from the applicable bank, up to 10 asked, 6 correct required. Consult USCIS for eligibility and exceptions.
 
-- React
-- TypeScript
-- Tailwind CSS
-- shadcn/ui and Radix UI primitives
-- Node.js and Express
-- TanStack Query
-- React Hook Form
-- Zod
-- Wouter
+States use the same applicable USCIS bank. Only local answers change by location. Sources: [USCIS Test Updates](https://www.uscis.gov/citizenship/testupdates), [testing policy](https://www.uscis.gov/policy-manual/volume-12-part-e-chapter-2), [2008 questions](https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.pdf), [2025 questions](https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf). Banks rechecked November 29, 2026; identical to retained official PDFs.
 
-## Core user flows
+## Practice
 
-### Practice mode
+Choose your filing period and optionally enter a ZIP or select any state/territory. Practice speaking answers aloud, reveal official alternatives and mark your recall honestly. Missed questions come first; topic filters, full-bank challenges and self-assessed interview simulations support continued study. **New test**, **Stats** and **Review** are available in navigation. Dark mode, keyboard controls and mobile layouts are supported.
 
-Users answer individual questions, receive immediate feedback, and revisit weaker areas more often.
+ZIP suggestions use **2020 Census ZIP Code Tabulation Areas**, not a current USPS ZIP directory. A single-state area suggests a state for you to confirm. Cross-state and missing areas require explicit state selection. ZIP or county never selects a congressional district. Use the [official House lookup](https://www.house.gov/representatives/find-your-representative), entering an exact address only on that official site when needed. CivicPrep collects no street addresses.
 
-### Test simulation
+The snapshot includes all 50 states, D.C. and five territories; 100 senators; capitals verified against the USCIS study-guide map; governors from USA.gov; and 3,222 counties/equivalents from Census 2025. Northern Mariana Islands governor David M. Apatang and U.S. Virgin Islands governor Albert Bryan Jr. were verified directly against territorial government sources on November 29, 2026. Refresh these entries at the USVI January 4, 2027 inauguration and CNMI January 11, 2027 transition; see [dated evidence](docs/territory-governor-overrides.json). Four territories lack counties in this Census file. Gaps are explicit in the app. Recheck interview-day officials. See [coverage and sources](docs/location-manifest.json) and [ZIP provenance](docs/ZIP_SOURCES.json).
 
-Users take a 10-question test that mirrors the USCIS interview scoring model. A passing score requires 6 correct answers.
+## Privacy and limits
 
-### 100-question challenge
+Progress and optional state/county/ZIP preferences stay in this browser's local storage. They are not submitted to a backend. Clearing browser data removes them. This app is online-only; it has no service worker, offline cache or install prompts. Official source links need internet. Device read-aloud availability varies. No account is required.
 
-Users complete all 100 official questions across 10 randomized parts, with no repetition across each full challenge cycle.
+Results are self-assessed practice, not a prediction of passing or legal eligibility guidance. English speaking, reading and writing requirements are separate. CivicPrep is not affiliated with USCIS.
 
-### Progress review
+## Development and verification
 
-Users can see test history, accuracy, pass rate, and completion progress to understand whether they are ready for the real interview.
+Contributors need Node.js 22 and npm. Use the current source branch while the main-branch update is under review:
 
-## Project structure
-
-```text
-client/                 Frontend React application
-  src/
-    components/         Reusable UI components
-    pages/              Page-level views
-    hooks/              Custom React hooks
-    lib/                Utilities and API client
-server/                 Express backend
-  services/             Business logic services
-  routes.ts             API routes
-  storage.ts            Storage interface
-shared/                 Shared types and schemas
-```
-
-## Run locally
-
-```bash
-npm install
+```sh
+git clone --branch codex/civics-2026-review https://github.com/joseprendergast/CivicPrep.git
+cd CivicPrep
+npm ci
 npm run dev
 ```
 
-Then open:
+No database, API key or external service account is required for the current local study flow.
 
-```text
-http://localhost:5000
+Open **http://localhost:3000**. The Express/Vite development entry point binds to loopback. Learners do not need these commands.
+
+```sh
+npm test                 # bank integrity, filing cutoff, stopping rules, adaptive ordering
+npm run check            # TypeScript
+npm run build            # production build
+npm run test:browser     # with dev server running; uses installed Google Chrome
 ```
 
-## Data source
+Browser checks cover both banks and special tracks, simulation boundaries, challenge coverage, mobile widths, accessibility, location privacy, TX/NJ ZIP suggestions and ambiguous ZIP handling. Source snapshots and review evidence are under `docs/`. The original single-bank API is retired with HTTP 410; the current browser app uses the bundled verified banks.
 
-Questions and answers are based on official USCIS civics test materials. The USCIS civics question content is public domain.
+## Hosting and contributions
 
-## Portfolio note
+The branded link redirects to [GitHub Pages](https://joseprendergast.github.io/CivicPrep/). Publication uses **GitHub Pages from this same repository**, with static assets on `gh-pages` and source on `codex/civics-2026-review`. Hash routes support direct browser links under `/CivicPrep/`. civicprep.com is unrelated to this project.
 
-CivicPrep is a small product, but it reflects the same product habits I use in larger platform work: understand the user context, reduce friction, design a clear feedback loop, and make progress measurable.
-
-## License
-
-This project is for educational purposes.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for bug reports, dataset updates, PR checks and release instructions. A software license has not been selected; package metadata is intentionally left without an asserted MIT license. The repository's prior MIT metadata was unsupported by a LICENSE file. Public availability does not itself grant an open-source license.

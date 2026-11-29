@@ -1,0 +1,30 @@
+{
+  "retrieved": "2026-11-28",
+  "retrieval": "Direct HTTPS downloads from USCIS; PDFs converted using pdftotext -layout",
+  "sources": [
+    {
+      "file": "sources/2008.pdf",
+      "url": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.pdf",
+      "bytes": 302640,
+      "sha256": "a19050dcb6f64f97596c75089459de3a5ff8a84606924b26f149669ac7c4a379"
+    },
+    {
+      "file": "sources/2025.pdf",
+      "url": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/2025-Civics-Test-128-Questions-and-Answers.pdf",
+      "bytes": 224823,
+      "sha256": "f280608c0fb6dc1eba344b4746a7ba52d02fe411fba30cedd4371819f0abe11c"
+    },
+    {
+      "file": "sources/rules.txt",
+      "url": "https://www.uscis.gov/policy-manual/volume-12-part-e-chapter-2",
+      "bytes": 43495,
+      "sha256": "f5efa7f22c086d1f5de12e9db7dc7d80c838b7b652c2fd17897c420cc0623498"
+    },
+    {
+      "file": "sources/updates.txt",
+      "url": "https://www.uscis.gov/citizenship/testupdates",
+      "bytes": 15849,
+      "sha256": "3c99d40afd1ac959be1aa7c1ae3a59801e9bc3cd1a760d859ea4836847b37db2"
+    }
+  ]
+}
