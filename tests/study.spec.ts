@@ -12,6 +12,7 @@ test("mobile home, continuous practice, missed review, saved progress and source
     if (r.url().includes("/api/")) requests.push(r.url());
   });
   await page.goto("/");
+  await page.getByRole("button", { name: "Continue without location" }).click();
   await expect(
     page.getByRole("button", { name: "Start practice" }),
   ).toHaveCount(0);
@@ -76,6 +77,7 @@ for (const version of ["2008", "2025"])
       }) => {
         await page.setViewportSize({ width: 390, height: 844 });
         await page.goto("/");
+        await page.getByRole("button", { name: "Continue without location" }).click();
         await page
           .getByRole("button", {
             name:
@@ -122,6 +124,7 @@ test("2025 challenge covers all 128 without repeats, resumes and isolates tracks
   page,
 }) => {
   await page.goto("/");
+  await page.getByRole("button", { name: "Continue without location" }).click();
   await page.getByRole("button", { name: /On or after October 20/ }).click();
   const seen = new Set<string>();
   for (let round = 0; round < 13; round++) {
@@ -157,6 +160,7 @@ test("desktop, narrow mobile, dark mode, zoom-friendly document, direct links an
 }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/");
+  await page.getByRole("button", { name: "Continue without location" }).click();
   await page.getByRole("button", { name: /On or after October 20/ }).click();
   await page.screenshot({ path: ".review/desktop-home.png", fullPage: true });
   await page.getByRole("button", { name: "Use dark theme" }).click();
@@ -188,6 +192,7 @@ test("mobile source/local guidance, keyboard access and automated accessibility"
   await expect(
     page.getByRole("link", { name: "Skip to content" }),
   ).toBeFocused();
+  await page.getByRole("button", { name: "Continue without location" }).click();
   await page.getByRole("button", { name: /On or after October 20/ }).click();
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page.evaluate(() => {

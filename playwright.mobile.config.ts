@@ -1,7 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 export default defineConfig({
   testDir: "tests",
-  testMatch: "mobile-start.spec.ts",
+  testMatch: ["mobile-start.spec.ts", "location-first.spec.ts"],
   workers: 1,
   use: { ...devices["iPhone 13"], baseURL: "http://127.0.0.1:3002/CivicPrep/" },
   projects: [{ name: "iphone-webkit", use: { browserName: "webkit" } }],

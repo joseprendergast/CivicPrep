@@ -1,4 +1,4 @@
-import { LocationPanel, LocalAnswer } from "@/components/location-profile";
+import { LocationPanel, LocalAnswer, useLocationProfile } from "@/components/location-profile";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "wouter";
 import {
@@ -74,6 +74,8 @@ export default function CivicPrep() {
   const [location, navigate] = useLocation();
   const [focus, setFocus] = useState("all");
   const [setupPrompt, setSetupPrompt] = useState("");
+  const [locationPrompt, setLocationPrompt] = useState("");
+  const { ready: locationReady } = useLocationProfile();
   const [storageError, setStorageError] = useState(false);
   const [dark, setDark] = useState(() => {
     try {
@@ -144,8 +146,24 @@ export default function CivicPrep() {
     };
   }, []);
 
+  useEffect(() => {
+    if (locationReady) setLocationPrompt("");
+  }, [locationReady]);
+
+  function requestLocation() {
+    home();
+    setSetupPrompt("");
+    setLocationPrompt("Choose your state and county first, or continue without a location.");
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        const input = document.getElementById("first-location-choice");
+        input?.focus({ preventScroll: true });
+        document.getElementById("location-title")?.scrollIntoView({ block: "center" });
+      }),
+    );
+  }
   function requestSetup(
-    message = "Choose your filing period, then tap Start test. Local answers are optional.",
+    message = "Choose your filing period, then tap Start test.",
   ) {
     home();
     setSetupPrompt(message);
@@ -160,6 +178,10 @@ export default function CivicPrep() {
     );
   }
   function start(mode: Mode) {
+    if (!locationReady) {
+      requestLocation();
+      return;
+    }
     if (!version) {
       requestSetup();
       return;
@@ -379,8 +401,9 @@ export default function CivicPrep() {
             </p>
             <p>
               Senators, representative, governor and capital depend on where you
-              live. CivicPrep shows USCIS’s location guidance instead of
-              assuming New Jersey. Find your officials through{" "}
+              live. Set your location to study the relevant answers. If your
+              county spans districts, confirm your House district before
+              selecting it. Find your officials through{" "}
               <a href="https://www.senate.gov/senators/">the Senate</a>,{" "}
               <a href="https://www.house.gov/representatives/find-your-representative">
                 the House
@@ -433,13 +456,14 @@ export default function CivicPrep() {
                   Practice for your civics test.
                 </h1>
                 <p className="lede">
-                  Choose your N-400 filing period to begin.
+                  Set your location, then choose your N-400 filing period.
                 </p>
               </div>
             </section>
+            <LocationPanel prompt={locationPrompt} />
             <section className="version-panel" aria-labelledby="version-title">
               <div>
-                <h2 id="version-title">When did you file Form N-400?</h2>
+                <h2 id="version-title">2. When did you file Form N-400?</h2>
                 <p>Your filing date determines the question bank.</p>
               </div>
               <div
@@ -512,13 +536,6 @@ export default function CivicPrep() {
                 </p>
               </details>
             </section>
-            <details className="optional-location">
-              <summary>Local answers (optional)</summary>
-              <p>
-                Skip this to start the general test. Add your location any time.
-              </p>
-              <LocationPanel />
-            </details>
             {version ? (
               <>
                 <div className="track-line">

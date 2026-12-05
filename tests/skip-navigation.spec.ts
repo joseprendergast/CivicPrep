@@ -70,6 +70,7 @@ for (const mode of ["practice", "test", "challenge"] as const)
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("./");
+    await page.getByRole("button", { name: "Continue without location" }).click();
     await page.getByRole("button", { name: /On or after October 20/ }).click();
     await page
       .getByRole("button", {

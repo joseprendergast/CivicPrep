@@ -733,7 +733,7 @@ progress::-webkit-progress-value {
 
 .location-fields {
   display: grid;
-  grid-template-columns: 2fr 2fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
   gap: 16px;
 }
 .location-fields label {
@@ -767,9 +767,6 @@ progress::-webkit-progress-value {
 nav {
   flex-wrap: wrap;
 }
-.location-fields {
-  grid-template-columns: 1fr 2fr 2fr;
-}
 @media (max-width: 700px) {
   .location-fields {
     grid-template-columns: 1fr;
@@ -801,15 +798,25 @@ nav {
   background: var(--blue-soft);
   border-left: 3px solid var(--blue);
 }
-.optional-location {
-  margin: 0 0 24px;
+.location-panel {
+  display: grid;
+  gap: 16px;
 }
-.optional-location > p {
-  color: var(--quiet);
-  margin-top: 14px;
+.location-panel p {
+  margin: 0;
 }
-.optional-location .version-panel {
-  margin: 16px 0 0;
+.location-fields label {
+  min-width: 0;
+}
+.location-panel .text-button {
+  margin: 0;
+  padding: 4px 0;
+}
+.location-panel details .location-fields {
+  margin: 12px 0;
+}
+.location-panel details p + p {
+  margin-top: 8px;
 }
 nav button:disabled {
   opacity: 0.55;

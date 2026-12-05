@@ -19,19 +19,16 @@ for (const version of ["2008", "2025"])
     ).toBe(true);
     await start.tap();
     await expect(page.getByRole("status")).toContainText(
-      "Choose your filing period",
+      "Choose your state and county first",
     );
-    await expect(page.locator("#first-filing-choice")).toBeFocused();
+    await expect(page.locator("#first-location-choice")).toBeFocused();
+    await page.getByRole("button", { name: "Continue without location" }).tap();
     await page
       .getByRole("button", {
         name:
           version === "2008" ? /Before October 20/ : /On or after October 20/,
       })
       .tap();
-    await expect(page.locator(".optional-location")).not.toHaveAttribute(
-      "open",
-      "",
-    );
     await page
       .getByRole("button", { name: new RegExp(`^Start test · ${version}`) })
       .tap();
@@ -61,6 +58,7 @@ test("returning browser tap starts saved version immediately", async ({
   page,
 }) => {
   await page.goto("./");
+  await page.getByRole("button", { name: "Continue without location" }).tap();
   await page.getByRole("button", { name: /Before October 20/ }).tap();
   await page.reload();
   await page.getByRole("button", { name: "New test", exact: true }).tap();
@@ -81,6 +79,7 @@ test("blocked storage still allows setup, answering and Stats for this visit", a
   });
   await page.goto("./");
   await page.getByRole("button", { name: "New test", exact: true }).tap();
+  await page.getByRole("button", { name: "Continue without location" }).tap();
   await page.getByRole("button", { name: /On or after October 20/ }).tap();
   await page.getByRole("button", { name: /^Start test · 2025/ }).tap();
   await page.getByRole("button", { name: "Reveal official answers" }).tap();
